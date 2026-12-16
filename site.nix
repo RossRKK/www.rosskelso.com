@@ -63,6 +63,7 @@ in
         ./build-recipes.py
         ./build-cv.py
         ./cv.css
+        ./front_matter.py
       ];
     };
     # zola panics at startup without CA certificates, even with nothing remote to load.
@@ -83,7 +84,7 @@ in
     {
       src = lib.fileset.toSource {
         root = ./.;
-        fileset = lib.fileset.unions [ ./build-cv.py ./cv.css ./test_build_cv.py ];
+        fileset = lib.fileset.unions [ ./build-cv.py ./cv.css ./front_matter.py ./test_build_cv.py ];
       };
       nativeBuildInputs = [ (pkgs.python3.withPackages (ps: cvPackages ps ++ [ ps.pypdf ])) ];
       PYTHONDONTWRITEBYTECODE = 1;

@@ -14,6 +14,7 @@ build-recipes.py  compiles recipes/ into the recipe posts in content/blog/
 recipe-grid.nix   the recipe-grid compiler, built from its PyPI sdists
 build-cv.py       typesets content/cv.md into static/files/cv.pdf
 cv.css            the CV PDF's print stylesheet
+front_matter.py   splits a page's TOML front matter, for both build scripts
 tools/            the JS tools (Svelte + TypeScript), one script per tool
 tools.nix         type-checks, tests and bundles tools/ into static/tools/
 flake.nix         pins nixpkgs (zola etc.) and the Apollo theme

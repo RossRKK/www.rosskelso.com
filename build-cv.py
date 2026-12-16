@@ -20,6 +20,8 @@ from pathlib import Path
 import marko
 import weasyprint
 
+from front_matter import front_matter_values, split_front_matter
+
 ROOT = Path(__file__).parent
 SOURCE = ROOT / "content" / "cv.md"
 STYLESHEET = ROOT / "cv.css"
@@ -46,23 +48,13 @@ def main() -> None:
 def render_cv(text: str, *, author: str, base_url: str, stylesheet: Path) -> bytes:
     """Typeset a Zola page's markdown as a PDF, titled from its front matter."""
     front_matter, body = split_front_matter(text)
-    title = f"{author} — {front_matter['title']}"
+    title = f"{author} — {front_matter_values(front_matter)['title']}"
     document = weasyprint.HTML(
         string=html_document(title, author, marko.Markdown(extensions=["gfm"])(body)),
         # A trailing slash, so "files/x" and "/files/x" both land under the site.
         base_url=base_url.rstrip("/") + "/",
     )
     return document.write_pdf(stylesheets=[weasyprint.CSS(filename=stylesheet)])
-
-
-def split_front_matter(text: str) -> tuple[dict, str]:
-    """Split a `+++ ... +++` TOML front matter block off the top of a page."""
-    if not text.startswith("+++\n"):
-        raise ValueError("expected TOML front matter (+++) at the top of the file")
-    end = text.find("\n+++\n", 3)
-    if end == -1:
-        raise ValueError("front matter is never closed with +++")
-    return tomllib.loads(text[4:end]), text[end + 5 :]
 
 
 def html_document(title: str, author: str, body: str) -> str:

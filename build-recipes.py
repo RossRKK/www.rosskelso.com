@@ -23,6 +23,8 @@ from pathlib import Path
 
 from recipe_grid.markdown import compile_markdown
 
+from front_matter import split_front_matter
+
 ROOT = Path(__file__).parent
 SOURCES = ROOT / "recipes"
 OUTPUT = ROOT / "content" / "blog"
@@ -40,21 +42,12 @@ FENCE = re.compile(r"^```(?:new-)?recipe\n.*?^```[ \t]*$", re.MULTILINE | re.DOT
 BLOCK = re.compile(r'<div class="rg-recipe-block">.*?</div>', re.DOTALL)
 
 
-def split_front_matter(text: str, path: Path) -> tuple[str, str]:
-    """Split a `+++ ... +++` TOML front matter block off the top of a file."""
-    if not text.startswith("+++\n"):
-        sys.exit(f"{path}: expected TOML front matter (+++) at the top of the file")
-    end = text.find("\n+++\n", 3)
-    if end == -1:
-        sys.exit(f"{path}: front matter is never closed with +++")
-    return text[: end + 5], text[end + 5 :]
-
-
 def main() -> None:
     for source in sorted(SOURCES.glob("*.md")):
-        front_matter, body = split_front_matter(
-            source.read_text(encoding="utf-8"), source
-        )
+        try:
+            front_matter, body = split_front_matter(source.read_text(encoding="utf-8"))
+        except ValueError as error:
+            sys.exit(f"{source}: {error}")
         # The post's <h1> comes from the front matter title via the Zola
         # template, so the recipe source carries no markdown title and
         # render() emits the tables alone.
