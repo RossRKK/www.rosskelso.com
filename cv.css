@@ -56,11 +56,6 @@ a {
   text-decoration: none;
 }
 
-/* Icon links: no icon font in the PDF, and their targets are linked elsewhere or are this PDF. */
-a.fa {
-  display: none;
-}
-
 /* Inline code, which in the CV is the skill tags. */
 code {
   font: 0.85em "0xProto", monospace;

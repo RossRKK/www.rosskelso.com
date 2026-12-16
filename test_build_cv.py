@@ -20,9 +20,9 @@ title = "CV"
 date = "2026-12-16"
 +++
 
-<h2>Jo Bloggs<a class="fa fa-github" href="https://github.com/example"></a></h2>
+## Jo Bloggs
 
-<h3>Acme - Engineer (since 2026)</h3>
+### Acme - Engineer (since 2026)
 Building widgets.
 
 Lead developer for [Widget Report](/files/widget-report.pdf) `python`
@@ -74,9 +74,6 @@ class RenderCvTest(unittest.TestCase):
     def test_site_relative_links_point_at_the_live_site(self):
         self.assertIn("https://example.com/files/widget-report.pdf", link_targets(render()))
 
-    def test_icon_links_are_left_out(self):
-        self.assertNotIn("https://github.com/example", link_targets(render()))
-
     def test_commented_out_sections_are_left_out(self):
         self.assertNotIn("Hidden project", text_of(render()))
 
@@ -87,11 +84,11 @@ class RenderCvTest(unittest.TestCase):
 
     def test_a_page_without_front_matter_is_refused(self):
         with self.assertRaises(ValueError):
-            render("<h2>Jo Bloggs</h2>\n")
+            render("## Jo Bloggs\n")
 
     def test_a_page_whose_front_matter_is_never_closed_is_refused(self):
         with self.assertRaises(ValueError):
-            render('+++\ntitle = "CV"\n<h2>Jo Bloggs</h2>\n')
+            render('+++\ntitle = "CV"\n## Jo Bloggs\n')
 
 
 if __name__ == "__main__":
