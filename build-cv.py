@@ -1,16 +1,5 @@
 #!/usr/bin/env python3
-"""Render content/cv.md into the downloadable static/files/cv.pdf.
-
-The CV page and its PDF come from the same markdown, so the download can no
-longer fall behind the page. The markdown is parsed with marko, which follows
-CommonMark as Zola's pulldown-cmark does — the CV leans on that, with lists
-that start straight after a paragraph and raw HTML headings — and typeset by
-WeasyPrint with cv.css, a print stylesheet rather than the site's theme.
-
-Relative links (/files/...) resolve against the site's base_url, so they still
-work once the PDF has been downloaded. The PDF is gitignored; run via
-prepare-site in site.nix.
-"""
+"""Typeset content/cv.md as static/files/cv.pdf, so the download always matches the CV page."""
 
 import html
 import sys
@@ -34,6 +23,7 @@ def main() -> None:
     try:
         pdf = render_cv(
             SOURCE.read_text(encoding="utf-8"),
+            # The site is titled with its owner's name.
             author=site_config["title"],
             base_url=site_config["base_url"],
             stylesheet=STYLESHEET,
@@ -46,11 +36,13 @@ def main() -> None:
 
 
 def render_cv(text: str, *, author: str, base_url: str, stylesheet: Path) -> bytes:
-    """Typeset a Zola page's markdown as a PDF, titled from its front matter."""
     front_matter, body = split_front_matter(text)
     title = f"{author} — {front_matter_values(front_matter)['title']}"
+    # CommonMark, so lists straight after a paragraph and raw HTML headings render as on the page.
+    markdown = marko.Markdown(extensions=["gfm"])
     document = weasyprint.HTML(
-        string=html_document(title, author, marko.Markdown(extensions=["gfm"])(body)),
+        string=html_document(title, author, markdown(body)),
+        # Site-relative links resolve against the live site, so they still work in a downloaded PDF.
         base_url=base_url,
     )
     return document.write_pdf(stylesheets=[weasyprint.CSS(filename=stylesheet)])

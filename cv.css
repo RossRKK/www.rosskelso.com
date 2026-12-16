@@ -1,6 +1,4 @@
-/* The CV's PDF, typeset by build-cv.py. A plain document look rather than the
-   site's theme: it is read printed or in a PDF viewer, by people who have not
-   seen the site. Fonts come from the fontconfig set up in site.nix. */
+/* A plain document look: the PDF is read printed or in a viewer, by people who may never see the site. */
 
 @page {
   size: A4;
@@ -58,13 +56,12 @@ a {
   text-decoration: none;
 }
 
-/* The page's GitHub/LinkedIn/download icons need Font Awesome and point at
-   things the PDF either links elsewhere or already is. */
+/* Icon links: no icon font in the PDF, and their targets are linked elsewhere or are this PDF. */
 a.fa {
   display: none;
 }
 
-/* The skill tags. */
+/* Inline code, which in the CV is the skill tags. */
 code {
   font: 0.85em "0xProto", monospace;
   padding: 0.1em 0.35em;

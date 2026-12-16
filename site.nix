@@ -9,13 +9,11 @@ let
 
   tools = import ./tools.nix { inherit pkgs; };
 
-  # build-cv.py's own Python, called by path: recipe-grid's is the python3 on
-  # prepare-site's PATH.
+  # Called by path: the python3 on prepare-site's PATH is recipe-grid's.
   cvPackages = ps: [ ps.marko ps.weasyprint ];
   cvPython = pkgs.python3.withPackages cvPackages;
 
-  # The faces cv.css names. The build sandbox has no system fonts for
-  # WeasyPrint to fall back on.
+  # cv.css's fonts: the build sandbox has no system fonts for WeasyPrint to fall back on.
   cvFontConfig = pkgs.makeFontsConf { fontDirectories = [ pkgs.inter pkgs._0xproto ]; };
 
   # File names must match the @font-face urls in static/custom.css.
@@ -70,7 +68,7 @@ in
     nativeBuildInputs = [ prepare pkgs.zola pkgs.cacert ];
     buildPhase = ''
       runHook preBuild
-      export XDG_CACHE_HOME="$TMPDIR" # for fontconfig's cache, building the CV
+      export XDG_CACHE_HOME="$TMPDIR" # fontconfig needs a writable cache dir, and the sandbox's HOME isn't one.
       prepare-site
       zola build --output-dir "$out"
       runHook postBuild
@@ -90,7 +88,7 @@ in
       PYTHONDONTWRITEBYTECODE = 1;
       FONTCONFIG_FILE = cvFontConfig;
     } ''
-    export XDG_CACHE_HOME="$TMPDIR" # for fontconfig's cache
+    export XDG_CACHE_HOME="$TMPDIR" # fontconfig needs a writable cache dir, and the sandbox's HOME isn't one.
     cd "$src"
     python3 -m unittest -v test_build_cv
     touch "$out"

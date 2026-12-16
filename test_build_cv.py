@@ -1,4 +1,4 @@
-"""Tests for build-cv.py. Run with `nix flake check` (the `cv` check)."""
+"""Run with `nix flake check`, which supplies the fonts and packages these need."""
 
 import importlib.util
 import io
@@ -9,6 +9,7 @@ import pypdf
 
 ROOT = Path(__file__).parent
 
+# build-cv.py's hyphen keeps it from being imported by name.
 spec = importlib.util.spec_from_file_location("build_cv", ROOT / "build-cv.py")
 build_cv = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(build_cv)
@@ -64,8 +65,8 @@ class RenderCvTest(unittest.TestCase):
         self.assertNotIn("date =", text)
 
     def test_a_list_straight_after_a_paragraph_is_a_list(self):
-        # CommonMark, as Zola renders it; older markdown needs a blank line.
-        # pypdf extracts the bullet glyphs after the item text, not before it.
+        # cv.md starts lists straight after a paragraph, as CommonMark allows.
+        # pypdf puts the bullet glyphs after the items' text, so they are counted apart.
         text = text_of(render())
         self.assertIn("\nShipped the widget pipeline.\n", text)
         self.assertEqual(text.count("•"), 2)
