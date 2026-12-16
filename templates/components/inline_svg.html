@@ -7,6 +7,6 @@
     newline the same as a space. -#}
 {% component inline_svg(path: string, alt: string, class: string = "inline-svg") %}
 <figure class="{{ class }}" role="img" aria-label="{{ alt }}">
-{{ load_data(path="static/" ~ path, format="plain") | replace(from="\n", to=" ") | safe }}
+{{ load_data(path="static/" ~ path, format="plain") | replace(from="\r", to=" ") | replace(from="\n", to=" ") | safe }}
 </figure>
 {% endcomponent inline_svg %}
