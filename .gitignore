@@ -28,3 +28,5 @@
 /content/blog/stuffing.md
 /content/blog/tattie-scones.md
 /content/blog/three-bean-chilli.md
+# bytecode from the build scripts importing front_matter.py
+__pycache__/
