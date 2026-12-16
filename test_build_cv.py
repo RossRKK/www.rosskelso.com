@@ -22,6 +22,8 @@ date = "2026-12-16"
 
 ## Jo Bloggs
 
+[Download as PDF](/files/cv.pdf)
+
 ### Acme - Engineer (since 2026)
 Building widgets.
 
@@ -73,6 +75,11 @@ class RenderCvTest(unittest.TestCase):
 
     def test_site_relative_links_point_at_the_live_site(self):
         self.assertIn("https://example.com/files/widget-report.pdf", link_targets(render()))
+
+    def test_the_link_to_the_pdf_is_left_out_of_it(self):
+        reader = render()
+        self.assertNotIn("Download as PDF", text_of(reader))
+        self.assertNotIn("https://example.com/files/cv.pdf", link_targets(reader))
 
     def test_commented_out_sections_are_left_out(self):
         self.assertNotIn("Hidden project", text_of(render()))
