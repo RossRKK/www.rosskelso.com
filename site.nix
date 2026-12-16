@@ -28,6 +28,11 @@ let
     name = "prepare-site";
     runtimeInputs = [ recipeGrid pkgs.coreutils ];
     text = ''
+      # It deletes and rewrites paths relative to the working directory.
+      if [ ! -f build-recipes.py ] || [ ! -f config.toml ]; then
+        echo "prepare-site: run from the www.rosskelso.com repo root" >&2
+        exit 1
+      fi
       mkdir -p themes
       rm -rf themes/apollo static/fonts static/tools
       ln -s ${apollo} themes/apollo
