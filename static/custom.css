@@ -85,7 +85,7 @@ html {
   --heading-6: #9d7cd8; --heading-6-bg: #272538;
 }
 
-h1 { color: var(--heading-1); background-color: var(--heading-1-bg); }
+h1, .page-header { color: var(--heading-1); background-color: var(--heading-1-bg); }
 h2 { color: var(--heading-2); background-color: var(--heading-2-bg); }
 h3 { color: var(--heading-3); background-color: var(--heading-3-bg); }
 h4 { color: var(--heading-4); background-color: var(--heading-4-bg); }
@@ -94,6 +94,12 @@ h6 { color: var(--heading-6); background-color: var(--heading-6-bg); }
 
 /* Apollo colours the "#" markers with the accent; in nvim they share the heading's colour. */
 h1::before, h2::before, h3::before, h4::before, h5::before, h6::before {
+  color: inherit;
+}
+
+/* A page's title is its h1, but Apollo renders it as a plain div; mark it like one. */
+.page-header::before {
+  content: "# ";
   color: inherit;
 }
 
