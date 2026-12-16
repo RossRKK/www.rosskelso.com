@@ -136,7 +136,8 @@ draft is visible while writing and nowhere else. To publish, delete the
 ```sh
 nix run           # serve on http://127.0.0.1:1111 with live reload
 nix build         # one-off build into result/
-nix flake check   # build, including the tools' type check and tests
+nix flake check   # build, including the tools' type check and tests, and
+                  # run build-cv.py's tests
 ```
 
 Everything comes from the flake, so nothing needs to be installed first.
@@ -156,6 +157,8 @@ generated rather than committed, and are gitignored:
 
 `prepare-site` in `site.nix` puts them in place, for both `nix build` and
 `nix run`, so a preview is built exactly the way the deployed site is.
+`nix run` generates them once, at startup: an edit to a recipe or to
+`content/cv.md` reaches its generated post or PDF only when it is restarted.
 
 ### Bumping the toolchain or theme
 
