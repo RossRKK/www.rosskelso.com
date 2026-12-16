@@ -13,6 +13,7 @@ prepare-site in site.nix.
 """
 
 import html
+import sys
 import tomllib
 from pathlib import Path
 
@@ -28,23 +29,23 @@ CONFIG = ROOT / "config.toml"
 
 def main() -> None:
     site = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
-    pdf = render_cv(
-        SOURCE.read_text(encoding="utf-8"),
-        source_name=str(SOURCE.relative_to(ROOT)),
-        author=site["title"],
-        base_url=site["base_url"],
-        stylesheet=STYLESHEET,
-    )
+    try:
+        pdf = render_cv(
+            SOURCE.read_text(encoding="utf-8"),
+            author=site["title"],
+            base_url=site["base_url"],
+            stylesheet=STYLESHEET,
+        )
+    except ValueError as error:
+        sys.exit(f"{SOURCE.relative_to(ROOT)}: {error}")
     OUTPUT.parent.mkdir(parents=True, exist_ok=True)
     OUTPUT.write_bytes(pdf)
     print(f"{SOURCE.relative_to(ROOT)} -> {OUTPUT.relative_to(ROOT)}")
 
 
-def render_cv(
-    text: str, *, source_name: str, author: str, base_url: str, stylesheet: Path
-) -> bytes:
+def render_cv(text: str, *, author: str, base_url: str, stylesheet: Path) -> bytes:
     """Typeset a Zola page's markdown as a PDF, titled from its front matter."""
-    front_matter, body = split_front_matter(text, source_name)
+    front_matter, body = split_front_matter(text)
     title = f"{author} — {front_matter['title']}"
     document = weasyprint.HTML(
         string=html_document(title, author, marko.Markdown(extensions=["gfm"])(body)),
@@ -54,13 +55,13 @@ def render_cv(
     return document.write_pdf(stylesheets=[weasyprint.CSS(filename=stylesheet)])
 
 
-def split_front_matter(text: str, source_name: str) -> tuple[dict, str]:
+def split_front_matter(text: str) -> tuple[dict, str]:
     """Split a `+++ ... +++` TOML front matter block off the top of a page."""
     if not text.startswith("+++\n"):
-        raise SystemExit(f"{source_name}: expected TOML front matter (+++) at the top")
+        raise ValueError("expected TOML front matter (+++) at the top of the file")
     end = text.find("\n+++\n", 3)
     if end == -1:
-        raise SystemExit(f"{source_name}: front matter is never closed with +++")
+        raise ValueError("front matter is never closed with +++")
     return tomllib.loads(text[4:end]), text[end + 5 :]
 
 

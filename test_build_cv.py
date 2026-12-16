@@ -36,7 +36,6 @@ Lead developer for [Widget Report](/files/widget-report.pdf) `python`
 def render(page: str = PAGE) -> pypdf.PdfReader:
     pdf = build_cv.render_cv(
         page,
-        source_name="cv.md",
         author="Jo Bloggs",
         base_url="https://example.com",
         stylesheet=ROOT / "cv.css",
@@ -86,8 +85,12 @@ class RenderCvTest(unittest.TestCase):
         self.assertEqual(metadata.author, "Jo Bloggs")
 
     def test_a_page_without_front_matter_is_refused(self):
-        with self.assertRaises(SystemExit):
+        with self.assertRaises(ValueError):
             render("<h2>Jo Bloggs</h2>\n")
+
+    def test_a_page_whose_front_matter_is_never_closed_is_refused(self):
+        with self.assertRaises(ValueError):
+            render('+++\ntitle = "CV"\n<h2>Jo Bloggs</h2>\n')
 
 
 if __name__ == "__main__":
