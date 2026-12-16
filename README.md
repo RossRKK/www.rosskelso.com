@@ -14,7 +14,8 @@ build-recipes.py  compiles recipes/ into the recipe posts in content/blog/
 recipe-grid.nix   the recipe-grid compiler, built from its PyPI sdists
 tools/            the JS tools (Svelte + TypeScript), one script per tool
 tools.nix         type-checks, tests and bundles tools/ into static/tools/
-dev.sh            local preview: materialises the generated bits, runs zola
+flake.nix         pins nixpkgs (zola etc.) and the Apollo theme
+site.nix          the build: materialises the generated bits, runs zola
 ```
 
 ## Recipes
@@ -105,11 +106,11 @@ cd tools
 npm install
 npm test          # vitest
 npm run check     # svelte-check: types
-npm run watch     # rebuild into static/tools/ while ./dev.sh serves
+npm run watch     # rebuild into static/tools/ while `nix run` serves
 ```
 
 `tools.nix` runs the same check, tests and build in the nix sandbox, so a
-failing test fails `./dev.sh` and the deploy. After changing dependencies,
+failing test fails `nix build` and the deploy. After changing dependencies,
 update its `npmDepsHash`:
 
 ```sh
@@ -123,46 +124,45 @@ An unfinished post lives in `content/blog/` like any other, with
 not built, so they cannot appear in the homepage listing, `/tags`,
 `sitemap.xml`, `atom.xml` or the search index, and there is no URL to leak.
 
-`./dev.sh` serves drafts locally (it passes `--drafts` to `zola serve`), so a
+`nix run` serves drafts locally (it passes `--drafts` to `zola serve`), so a
 draft is visible while writing and nowhere else. To publish, delete the
 `draft = true` line and set the date to the publication date.
 
 ## Local preview
 
 ```sh
-./dev.sh          # serve on http://127.0.0.1:1111 with live reload
-./dev.sh build    # one-off build into public/
+nix run           # serve on http://127.0.0.1:1111 with live reload
+nix build         # one-off build into result/
+nix flake check   # build, including the tools' type check and tests
 ```
 
-`dev.sh` shells out to `nix shell`, so nothing needs to be installed first.
+Everything comes from the flake, so nothing needs to be installed first.
 
-The repo holds only content and config. Two things the site needs are
+The repo holds only content and config. Four things the site needs are
 generated rather than committed, and are gitignored:
 
-- `themes/apollo` — cloned at a pinned commit.
+- `themes/apollo` — linked from the pinned theme in the Nix store.
 - `static/fonts/*.woff2` — 0xProto, compressed from the nixpkgs font package.
+  `static/custom.css` declares the `@font-face` rules that point at them.
 - `content/blog/<recipe>.md` — compiled from `recipes/` by `build-recipes.py`.
 - `static/tools/*.js` — bundled from `tools/` by `tools.nix`.
-  `static/custom.css` declares the `@font-face` rules that point at them.
 
-`dev.sh` produces both exactly the way `modules/features/website.nix` in
-[chaos.nix](https://github.com/RossRKK/chaos.nix) does on styx, so a local
-build matches what the host serves.
+`prepare-site` in `site.nix` puts them in place, for both `nix build` and
+`nix run`, so a preview is built exactly the way the deployed site is.
 
-### Keeping the theme pin in sync
+### Bumping the toolchain or theme
 
-`APOLLO_REV` at the top of `dev.sh` and the `apollo` flake input in chaos.nix
-should name the same commit; bump them together, and re-copy the theme's
-`base.html` into `templates/base.html` (keeping the footer) when you do. Apollo
-tracks Zola closely — from `d452869` ("upgrade to zola 0.23") on it needs Zola
-0.23 — so a theme bump may need the `NIXPKGS` pin moving too. Override for a
-one-off with `APOLLO_REV=<sha> ./dev.sh`.
+`flake.lock` pins nixpkgs (zola, recipe-grid's Python, woff2, the font) and
+Apollo. Bump with `nix flake update`, or change the `apollo` rev in
+`flake.nix`; any template changes the new zola or theme needs go in the same
+commit, and it deploys like any other push. When bumping Apollo, re-copy its
+`base.html` into `templates/base.html`, keeping the footer.
 
 ## Deploying
 
 Push to `main`. styx builds the site itself: `features/website.nix` in
 [chaos.nix](https://github.com/RossRKK/chaos.nix) defines a `website-update`
-unit that clones this repo, runs `zola build`, and swaps the result in
+unit that runs `nix build` on this repo's `main` and swaps the result in
 atomically; a timer runs it every five minutes.
 
 ```sh
@@ -170,21 +170,12 @@ atomically; a timer runs it every five minutes.
 ./deploy.sh --status  # what's live right now
 ```
 
-`features/website.nix` has to run `build-recipes.py` before `zola build`, with
-`recipe-grid.nix` on its path, exactly as `dev.sh` does — otherwise the recipe
-posts simply are not there, since they are not committed.
-Likewise it has to build `tools.nix` and copy the result into `static/tools/`,
-or the tool pages load a script that is not there.
-
-Nothing here is in the NixOS closure any more, so no `nix flake update` and no
-`nixos-rebuild` — a typo fix is a push. What *is* still pinned in chaos.nix is
-what the site is built *with*: zola, the apollo theme and the 0xProto font.
-Bumping those needs a normal `scripts/deploy-styx.sh`; the updater notices the
-new build inputs and rebuilds the site on its next run without a content push.
+Everything the build needs is pinned in this repo's `flake.lock`, so a typo
+fix, a zola bump and a theme bump are all just a push — no `nixos-rebuild`.
 
 A failed build leaves the previous one serving — the symlink nginx follows only
-moves after zola exits 0. `./deploy.sh` surfaces the failure, and the state
-lives in `/var/lib/website` on styx (`src/` the checkout, `a/` and `b/` the two
-build slots, `current` the symlink).
+moves after `nix build` succeeds. `./deploy.sh` surfaces the failure, and the
+state lives in `/var/lib/website` on styx (`a` and `b` the two build slots, each
+a link to a built site in the Nix store, `current` the symlink).
 
 The previous Grav (PHP CMS) install is archived on the `archive/full-install` branch.

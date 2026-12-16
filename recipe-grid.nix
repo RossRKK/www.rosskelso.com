@@ -4,8 +4,7 @@
 # so both are built here from their PyPI sdists — pure Python, so this builds
 # the same on styx (linux) as it does locally.
 #
-# Used as `nix shell --file recipe-grid.nix` by dev.sh and by the
-# website-update unit in chaos.nix; bump `version` + `hash` together.
+# Used by site.nix; bump `version` + `hash` together.
 { nixpkgs ? <nixpkgs>, pkgs ? import nixpkgs { } }:
 
 let

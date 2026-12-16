@@ -1,6 +1,6 @@
 /* 0xProto everywhere — the site wears the same typeface as the terminal.
    The .woff2 files are produced at build time by the Nix site derivation
-   (features/website.nix converts pkgs._0xproto with pkgs.woff2 into
+   (site.nix converts pkgs._0xproto with pkgs.woff2 into
    static/fonts/); this file only declares and applies them. */
 @font-face {
   font-family: "0xProto";

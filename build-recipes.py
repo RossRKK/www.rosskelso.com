@@ -13,8 +13,8 @@ smart punctuation would all quietly stop working. So the rendered tables are
 spliced back into the source markdown in place of their fences and everything
 around them reaches Zola untouched.
 
-The generated posts are gitignored — recipes/ is the source of truth. Run via
-./dev.sh, which brings recipe-grid in from recipe-grid.nix.
+The generated posts are gitignored — recipes/ is the source of truth. Run by
+prepare-site in site.nix, which brings recipe-grid in from recipe-grid.nix.
 """
 
 import re

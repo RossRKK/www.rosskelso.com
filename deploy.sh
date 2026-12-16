@@ -2,8 +2,8 @@
 # deploy.sh — publish www.rosskelso.com.
 #
 # styx builds the site itself: features/website.nix in chaos.nix runs a
-# `website-update` unit that clones this repo's main branch, builds it with
-# zola and swaps the result in atomically. A timer runs that every 5 minutes,
+# `website-update` unit that builds this repo's main branch with `nix build`
+# and swaps the result in atomically. A timer runs that every 5 minutes,
 # so pushing to main is already a deploy — this script just does the push and
 # then kicks the unit so you don't wait for the tick.
 #

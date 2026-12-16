@@ -1,6 +1,5 @@
 # The site's JS tools (tools/), built into one script per tool. The output is
-# what goes in static/tools/; dev.sh and the website-update unit in chaos.nix
-# copy it there before running zola. Bump `npmDepsHash` with the lockfile:
+# what goes in static/tools/; site.nix copies it there before running zola. Bump `npmDepsHash` with the lockfile:
 #   nix run nixpkgs#prefetch-npm-deps -- tools/package-lock.json
 { nixpkgs ? <nixpkgs>, pkgs ? import nixpkgs { } }:
 
