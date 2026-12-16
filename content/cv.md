@@ -1,37 +1,40 @@
 +++
 title = "CV"
-date = "2025-02-13"
+date = "2026-12-16"
 +++
 
 <h2>Ross Kelso<a class="fa fa-github" href="https://github.com/RossRKK"></a>  <a class="fa fa-linkedin" href="https://www.linkedin.com/in/ross-kelso/"></a><a class="fa fa-download" href="/files/cv.pdf"></a></h2>
 
-[ross@rosskelso.com](mailto:ross@rosskelso.com) Edinburgh, Scotland 
+[ross@rosskelso.com](mailto:ross@rosskelso.com) Oxford, England 
 
-Software developer with 5 years' experience in full-stack development and a first class MSci in Computer Science from St Andrews.<br/>
+Software developer with 6 years' experience in full-stack development and a first class MSci in Computer Science from St Andrews.<br/>
 Specialized in rapid development of data analysis and visualisation systems using `c#`, `python`, and `javascript`, with a background in machine learning, computer vision, and industrial software.<br/>
 
 <h3>Technical Skills</h3>
 
-Languages & Frameworks: `c#`, `python`, `javascript`, `typescript`, `.net`, `angular`, `react`, `sql`, `rust`<br/>
-Technologies: `elasticsearch`, `git`, `azure`, `aws`, `docker`, `kubernetes`, `tensorflow`, `nodejs`, `windows`, `linux`, `ci/cd`<br/>
-Concepts: Machine Learning, Data Engineering, Cloud Architecture, Computer Vision
+Languages & Frameworks: `rust`, `typescript`, `python`, `c#`,  `angular`, `react`, `sql`,<br/>
+Technologies: `kubernetes`, `elasticsearch`, `git`, `azure`, `aws`, `docker`, `windows`, `linux`, `ci/cd`<br/>
 
 <h2>Work Experience</h2>
 
+<h3>IonQ - Software Engineer (since March 2026)</h3>
+Developing system software for trapped ion quantum computers.
 
-<h3>Cintra HR & Payroll - Software Developer (since June 2025)</h3>
-Creating HR & payroll management software. 
+`rust` `python` `typescript` `kubernetes`
+
+<h3>Cintra HR & Payroll - Software Developer (June 2025 - March 2026)</h3>
+Developing HR & payroll management software. 
 
 `c#` `typescript` `angular` `ci/cd` `aws` `docker` `terraform` `python` `mcp`
 
  * Delivered new cloud-based pensions UI with Angular and .NET ahead of schedule, focusing on UX improvements, validation logic, and data integrity when integrating with legacy database tables.
  * Identified and fixed critical validation middleware bug where premature type conversion caused required field and date validation to silently fail. Modified application-wide middleware to validate against loosely-typed request bodies, preventing entire classes of validation errors.
  * Designed and implemented load testing strategy using k6, then diagnosed and resolved database deadlocks caused by inefficient triggers. Refactored triggers by unrolling dynamic SQL and adding strategic indices, achieving 5x throughput improvement.
- * Work full-stack with emphasis on backend development in a cross-functional team of 4 developers, 1 PM, and 2 designers.
+ * Worked full-stack with emphasis on backend development in a cross-functional team of 4 developers, 1 PM, and 2 designers.
  * Developed a Model Context Protocol (MCP) server enabling AI coding assistants to search and retrieve relevant code across full-stack codebases and understand complex database relatonships and constraints, improving context accuracy for LLM-assisted development.
 
 <h3>Intelligent Plant - Software Developer (2021-2025), Intern (2017-2021)</h3>
-Creating data storage, analysis and visualisation solutions for the energy industry.
+Developing data storage, analysis and visualisation solutions for the energy industry.
 
 Lead developer for the [Industrial App Store API Python Client](https://appstore.intelligentplant.com/Home/AppProfile?appId=40d7a49722f84be4986318bb5cc98cf3) `python` `pandas` `django` `tensorflow`
 
