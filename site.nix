@@ -22,8 +22,8 @@ let
     done
   '';
 
-  # Run from the site root. Copies rather than links fonts and tools so they
-  # are writable: `npm run watch` in tools/ rebuilds over static/tools/.
+  # Run from the site root. Tools are copied, not linked, so they are writable:
+  # `npm run watch` in tools/ rebuilds over static/tools/.
   prepare = pkgs.writeShellApplication {
     name = "prepare-site";
     runtimeInputs = [ recipeGrid pkgs.coreutils ];
@@ -36,7 +36,7 @@ let
       mkdir -p themes
       rm -rf themes/apollo static/fonts static/tools
       ln -s ${apollo} themes/apollo
-      cp -r --no-preserve=mode ${fonts} static/fonts
+      ln -s ${fonts} static/fonts
       cp -r --no-preserve=mode ${tools} static/tools
       python3 build-recipes.py
     '';
