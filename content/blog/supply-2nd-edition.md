@@ -6,8 +6,6 @@ date = "2026-11-15"
 tags = ["supply", "games", "card-games"]
 +++
 
-# Supply
-
 _2nd Edition_
 
 This is a revised version of [Supply](@/blog/supply.md) that has been tweaked to

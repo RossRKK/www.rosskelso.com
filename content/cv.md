@@ -16,7 +16,7 @@ and a first class MSci in Computer Science from the University of St Andrews.
 
 ### Technical Skills
 
-Languages & Frameworks: `rust`, `typescript`, `python`, `svelte`,`c#`,
+Languages & Frameworks: `rust`, `typescript`, `python`, `svelte`, `c#`,
 `angular`, `sql`
 
 Technologies: `kubernetes`, `elasticsearch`, `git`, `azure`, `aws`, `docker`,
