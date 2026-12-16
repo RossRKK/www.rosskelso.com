@@ -1,0 +1,12 @@
+{#- Inline an SVG from static/ so it can be styled by the page: anything it
+    draws in currentColor follows the theme's text colour.
+
+    The output goes through markdown, which ends an HTML block at a blank
+    line and renders the rest of the SVG as paragraphs. Putting the SVG on one
+    line keeps it a single block; outside xml:space="preserve" an SVG treats a
+    newline the same as a space. -#}
+{% component inline_svg(path: string, alt: string, class: string = "inline-svg") %}
+<figure class="{{ class }}" role="img" aria-label="{{ alt }}">
+{{ load_data(path="static/" ~ path, format="plain") | replace(from="\n", to=" ") | safe }}
+</figure>
+{% endcomponent inline_svg %}

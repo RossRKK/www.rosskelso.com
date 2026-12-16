@@ -8,7 +8,7 @@ works out the rowspans. A source file in recipes/ is Zola front matter, then
 markdown, with the recipes themselves in ```recipe fenced blocks.
 
 Only those blocks are compiled. recipe-grid renders a whole markdown document
-if you let it, but its markdown is not Zola's: footnotes, shortcodes and
+if you let it, but its markdown is not Zola's: footnotes, components and
 smart punctuation would all quietly stop working. So the rendered tables are
 spliced back into the source markdown in place of their fences and everything
 around them reaches Zola untouched.

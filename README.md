@@ -52,7 +52,7 @@ A few things worth knowing when writing one:
 
 - The recipe goes in a ```` ```recipe ```` fenced block. Everything outside the
   fences is ordinary markdown and is passed straight through to Zola, so
-  footnotes, links and shortcodes all work as they do in any other post — only
+  footnotes, links and components all work as they do in any other post — only
   the fenced blocks are compiled. (recipe-grid will also read a plain indented
   code block as a recipe, which is why the fences are worth the noise: an
   indented block is indistinguishable from a footnote's continuation lines.)
@@ -152,10 +152,11 @@ build matches what the host serves.
 ### Keeping the theme pin in sync
 
 `APOLLO_REV` at the top of `dev.sh` and the `apollo` flake input in chaos.nix
-should name the same commit; bump them together. Note that upstream Apollo past
-`d452869` ("upgrade to zola 0.23") needs Zola 0.23, which nixpkgs doesn't
-package yet — hence the pin to `5d3ffce`. Override for a one-off with
-`APOLLO_REV=<sha> ./dev.sh`.
+should name the same commit; bump them together, and re-copy the theme's
+`base.html` into `templates/base.html` (keeping the footer) when you do. Apollo
+tracks Zola closely — from `d452869` ("upgrade to zola 0.23") on it needs Zola
+0.23 — so a theme bump may need the `NIXPKGS` pin moving too. Override for a
+one-off with `APOLLO_REV=<sha> ./dev.sh`.
 
 ## Deploying
 

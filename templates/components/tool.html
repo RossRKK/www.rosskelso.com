@@ -1,3 +1,5 @@
 {#- Mount a tool built from tools/src/<name>/ into the page. -#}
+{% component tool(name: string) %}
 <div id="{{ name }}" class="tool"></div>
 <script type="module" src="{{ get_url(path='tools/' ~ name ~ '.js') }}"></script>
+{% endcomponent tool %}

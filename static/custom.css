@@ -263,7 +263,7 @@ h1::before, h2::before, h3::before, h4::before, h5::before, h6::before {
   mask: url("/img/supply-setup.svg") center / contain no-repeat;
 }
 
-/* The Nerve board and route diagram, inlined by the inline_svg shortcode.
+/* The Nerve board and route diagram, inlined by the inline_svg component.
    Only the "Have you got the Nerve?" lettering (and the route's start/off
    labels) are drawn in currentColor, so they follow the light/dark toggle;
    the board keeps its printed colours and black outlines in both themes.

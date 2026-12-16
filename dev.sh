@@ -15,20 +15,21 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# The package set styx builds with: chaos.nix pins nixpkgs to nixos-26.05, so
-# that is where `zola` (0.22.1), woff2 and the 0xProto font come from here too.
-# Pinned rather than following the local flake registry because zola 0.23
-# replaced Tera with an incompatible template engine — an unpinned nixpkgs
-# eventually hands you 0.23, which cannot parse these templates, and the
-# failure looks like the site being broken rather than the toolchain moving.
+# The package set styx builds with: chaos.nix pins nixpkgs to nixos-26.11, so
+# that is where `zola` (0.23.6), woff2 and the 0xProto font come from here too.
+# Pinned rather than following the local flake registry because zola's
+# template engine is not stable across releases — 0.23 replaced Tera 1 with
+# Tera 2 and shortcodes with components — so an unpinned nixpkgs can hand you a
+# zola that cannot parse these templates, and the failure looks like the site
+# being broken rather than the toolchain moving.
 # Bump this together with the `nixpkgs` input in chaos.nix's flake.nix.
-NIXPKGS="${NIXPKGS:-github:nixos/nixpkgs/nixos-26.05}"
+NIXPKGS="${NIXPKGS:-github:nixos/nixpkgs/nixos-26.11}"
 
-# Apollo commit to check out. Upstream past d452869 ("upgrade to zola 0.23")
-# uses template syntax zola 0.22 cannot parse; 5d3ffce is the last commit that
-# builds with 0.22. Bump this together with the `apollo` input in chaos.nix's
-# flake.nix — and only alongside a zola that can parse the newer theme.
-APOLLO_REV="${APOLLO_REV:-5d3ffce}"
+# Apollo commit to check out. Upstream from d452869 ("upgrade to zola 0.23")
+# on needs zola 0.23, and templates/base.html is a copy of this commit's
+# base.html, so re-copy it when bumping. Bump this together with the `apollo`
+# input in chaos.nix's flake.nix.
+APOLLO_REV="${APOLLO_REV:-31e30e27638aa68394d8625e5c49ad3b8310bf65}"
 
 # recipe-grid is not in nixpkgs, so it is built from recipe-grid.nix (which
 # takes the same pinned nixpkgs) rather than named as an attribute here.

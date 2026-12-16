@@ -47,7 +47,7 @@ which have been _scrapped_.
 
 Each player begins the game with 30 health.
 
-{{ inline_svg(path="img/supply-2nd-edition-setup.svg", alt="The table at the start of the game. The first player, on 30 health, has a hand of the 2, 3 and 4 of spades, the 2 of diamonds and the 2 of hearts. The second player, on 30 health, has a hand of the 2, 3 and 4 of clubs, the 3 of diamonds and the 3 of hearts. Each player has empty spaces for their deck and discard pile beside their hand, and an empty play area in front of their hand, towards the centre of the table. Between the players are the face-down supply deck, a supply row of five face-up cards (for example the 5 of diamonds, 10 of hearts, 8 of clubs, queen of spades and 7 of hearts) and an empty space for the scrap heap.") }}
+{{<inline_svg path="img/supply-2nd-edition-setup.svg" alt="The table at the start of the game. The first player, on 30 health, has a hand of the 2, 3 and 4 of spades, the 2 of diamonds and the 2 of hearts. The second player, on 30 health, has a hand of the 2, 3 and 4 of clubs, the 3 of diamonds and the 3 of hearts. Each player has empty spaces for their deck and discard pile beside their hand, and an empty play area in front of their hand, towards the centre of the table. Between the players are the face-down supply deck, a supply row of five face-up cards (for example the 5 of diamonds, 10 of hearts, 8 of clubs, queen of spades and 7 of hearts) and an empty space for the scrap heap." />}}
 
 ## How to play
 
