@@ -15,20 +15,13 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-# The package set styx builds with: chaos.nix pins nixpkgs to nixos-26.11, so
-# that is where `zola` (0.23.6), woff2 and the 0xProto font come from here too.
-# Pinned rather than following the local flake registry because zola's
-# template engine is not stable across releases — 0.23 replaced Tera 1 with
-# Tera 2 and shortcodes with components — so an unpinned nixpkgs can hand you a
-# zola that cannot parse these templates, and the failure looks like the site
-# being broken rather than the toolchain moving.
-# Bump this together with the `nixpkgs` input in chaos.nix's flake.nix.
+# The package set styx builds with, so zola, woff2 and the 0xProto font match.
+# Pinned, not the flake registry: zola's template syntax breaks between
+# releases. Bump with the `nixpkgs` input in chaos.nix's flake.nix.
 NIXPKGS="${NIXPKGS:-github:nixos/nixpkgs/nixos-26.11}"
 
-# Apollo commit to check out. Upstream from d452869 ("upgrade to zola 0.23")
-# on needs zola 0.23, and templates/base.html is a copy of this commit's
-# base.html, so re-copy it when bumping. Bump this together with the `apollo`
-# input in chaos.nix's flake.nix.
+# templates/base.html copies this commit's base.html: re-copy it, and bump the
+# `apollo` input in chaos.nix's flake.nix, with this.
 APOLLO_REV="${APOLLO_REV:-31e30e27638aa68394d8625e5c49ad3b8310bf65}"
 
 # recipe-grid is not in nixpkgs, so it is built from recipe-grid.nix (which
