@@ -5,7 +5,7 @@
 # the same on styx (linux) as it does locally.
 #
 # Used by site.nix; bump `version` + `hash` together.
-{ nixpkgs ? <nixpkgs>, pkgs ? import nixpkgs { } }:
+{ pkgs }:
 
 let
   python = pkgs.python3;
