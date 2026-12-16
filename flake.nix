@@ -1,16 +1,9 @@
-# www.rosskelso.com, built entirely from this repo: the toolchain (zola,
-# recipe-grid, woff2, the 0xProto font) and the Apollo theme are locked here in
-# flake.lock, so a toolchain bump and the template changes it needs land in one
-# commit.
-#
-#   nix build        the built site, in ./result
-#   nix run          `zola serve --drafts` on the working tree, with live reload
-#   nix flake check  build the site, running the tools' type check and tests
+# Toolchain and theme are locked here so a bump and the template changes it
+# needs land in one commit.
 {
   inputs = {
     nixpkgs.url = "github:nixos/nixpkgs/nixos-26.11";
-    # templates/base.html copies this commit's base.html: re-copy it, keeping
-    # the footer, when bumping.
+    # templates/base.html is this rev's base.html plus a footer; re-copy it when bumping.
     apollo = {
       url = "github:not-matthias/apollo/31e30e27638aa68394d8625e5c49ad3b8310bf65";
       flake = false;
@@ -27,6 +20,7 @@
       apps = forAllSystems (site: {
         default = { type = "app"; program = "${site.serve}/bin/serve-site"; };
       });
+      # So `nix flake check` builds the site, running the tools' type check and tests.
       checks = forAllSystems (site: { default = site.build; });
     };
 }

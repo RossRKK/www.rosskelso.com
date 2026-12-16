@@ -137,6 +137,8 @@ nix flake check   # build, including the tools' type check and tests
 ```
 
 Everything comes from the flake, so nothing needs to be installed first.
+`nix build` only sees files git tracks, so `git add` a new post or recipe
+before building it; `nix run` serves the working tree as it is.
 
 The repo holds only content and config. Four things the site needs are
 generated rather than committed, and are gitignored:

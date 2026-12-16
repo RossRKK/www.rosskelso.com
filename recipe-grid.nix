@@ -4,7 +4,7 @@
 # so both are built here from their PyPI sdists — pure Python, so this builds
 # the same on styx (linux) as it does locally.
 #
-# Used by site.nix; bump `version` + `hash` together.
+# Bump `version` and `hash` together.
 { pkgs }:
 
 let

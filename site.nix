@@ -1,7 +1,5 @@
-# How the site is built, for flake.nix. The repo commits only content and
-# config; prepare-site puts the generated parts of the tree (theme, webfonts,
-# tool scripts, recipe posts) in place, and both the sandboxed build and the
-# local preview run it, so the two cannot drift.
+# build and serve both run prepare-site, so the preview cannot drift from the
+# deployed site.
 { pkgs, apollo }:
 
 let
@@ -11,7 +9,7 @@ let
 
   tools = import ./tools.nix { inherit pkgs; };
 
-  # static/custom.css points its @font-face rules at these.
+  # File names must match the @font-face urls in static/custom.css.
   fonts = pkgs.runCommand "0xproto-woff2" { nativeBuildInputs = [ pkgs.woff2 ]; } ''
     mkdir "$out"
     for w in Regular Bold; do
@@ -22,8 +20,7 @@ let
     done
   '';
 
-  # Run from the site root. Tools are copied, not linked, so they are writable:
-  # `npm run watch` in tools/ rebuilds over static/tools/.
+  # Tools are copied writable so `npm run watch` can rebuild over them.
   prepare = pkgs.writeShellApplication {
     name = "prepare-site";
     runtimeInputs = [ recipeGrid pkgs.coreutils ];
@@ -56,8 +53,7 @@ in
         ./build-recipes.py
       ];
     };
-    # zola builds load_data's HTTPS client at startup and panics without CA
-    # certificates, even though the site loads nothing remote.
+    # zola panics at startup without CA certificates, even with nothing remote to load.
     nativeBuildInputs = [ prepare pkgs.zola pkgs.cacert ];
     buildPhase = ''
       runHook preBuild

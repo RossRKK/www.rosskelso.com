@@ -14,7 +14,7 @@ spliced back into the source markdown in place of their fences and everything
 around them reaches Zola untouched.
 
 The generated posts are gitignored — recipes/ is the source of truth. Run by
-prepare-site in site.nix, which brings recipe-grid in from recipe-grid.nix.
+prepare-site in site.nix.
 """
 
 import re

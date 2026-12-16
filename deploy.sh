@@ -1,11 +1,8 @@
 #!/usr/bin/env bash
 # deploy.sh — publish www.rosskelso.com.
 #
-# styx builds the site itself: features/website.nix in chaos.nix runs a
-# `website-update` unit that builds this repo's main branch with `nix build`
-# and swaps the result in atomically. A timer runs that every 5 minutes,
-# so pushing to main is already a deploy — this script just does the push and
-# then kicks the unit so you don't wait for the tick.
+# styx rebuilds main every 5 minutes; this pushes, then kicks the rebuild so
+# you don't wait for the tick.
 #
 #   ./deploy.sh          push main, trigger the build on styx, show the log
 #   ./deploy.sh --status what's live right now, no push

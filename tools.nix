@@ -1,5 +1,5 @@
-# The site's JS tools (tools/), built into one script per tool. The output is
-# what goes in static/tools/; site.nix copies it there before running zola. Bump `npmDepsHash` with the lockfile:
+# The site's JS tools (tools/), built into one script per tool. Bump
+# `npmDepsHash` with the lockfile:
 #   nix run nixpkgs#prefetch-npm-deps -- tools/package-lock.json
 { pkgs }:
 
