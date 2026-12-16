@@ -70,4 +70,6 @@ code {
   padding: 0.1em 0.35em;
   background: #f0f1f3;
   border-radius: 3px;
+  /* A tag like "machine learning" breaks onto two lines otherwise. */
+  white-space: nowrap;
 }
