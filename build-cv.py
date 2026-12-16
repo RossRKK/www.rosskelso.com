@@ -51,8 +51,7 @@ def render_cv(text: str, *, author: str, base_url: str, stylesheet: Path) -> byt
     title = f"{author} — {front_matter_values(front_matter)['title']}"
     document = weasyprint.HTML(
         string=html_document(title, author, marko.Markdown(extensions=["gfm"])(body)),
-        # A trailing slash, so "files/x" and "/files/x" both land under the site.
-        base_url=base_url.rstrip("/") + "/",
+        base_url=base_url,
     )
     return document.write_pdf(stylesheets=[weasyprint.CSS(filename=stylesheet)])
 
