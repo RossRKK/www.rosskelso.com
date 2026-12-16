@@ -9,6 +9,15 @@ let
 
   tools = import ./tools.nix { inherit pkgs; };
 
+  # build-cv.py's own Python, called by path: recipe-grid's is the python3 on
+  # prepare-site's PATH.
+  cvPackages = ps: [ ps.marko ps.weasyprint ];
+  cvPython = pkgs.python3.withPackages cvPackages;
+
+  # The faces cv.css names. The build sandbox has no system fonts for
+  # WeasyPrint to fall back on.
+  cvFonts = pkgs.makeFontsConf { fontDirectories = [ pkgs.inter pkgs._0xproto ]; };
+
   # File names must match the @font-face urls in static/custom.css.
   fonts = pkgs.runCommand "0xproto-woff2" { nativeBuildInputs = [ pkgs.woff2 ]; } ''
     mkdir "$out"
@@ -36,6 +45,7 @@ let
       ln -s ${fonts} static/fonts
       cp -r --no-preserve=mode ${tools} static/tools
       python3 build-recipes.py
+      FONTCONFIG_FILE=${cvFonts} ${cvPython}/bin/python3 build-cv.py
     '';
   };
 in
@@ -51,12 +61,15 @@ in
         ./templates
         ./recipes
         ./build-recipes.py
+        ./build-cv.py
+        ./cv.css
       ];
     };
     # zola panics at startup without CA certificates, even with nothing remote to load.
     nativeBuildInputs = [ prepare pkgs.zola pkgs.cacert ];
     buildPhase = ''
       runHook preBuild
+      export XDG_CACHE_HOME="$TMPDIR" # for fontconfig's cache, building the CV
       prepare-site
       zola build --output-dir "$out"
       runHook postBuild
@@ -65,6 +78,22 @@ in
     # The output is a static site; fixup only rewrites binaries and shebangs.
     dontFixup = true;
   };
+
+  cvTests = pkgs.runCommand "build-cv-tests"
+    {
+      src = lib.fileset.toSource {
+        root = ./.;
+        fileset = lib.fileset.unions [ ./build-cv.py ./cv.css ./test_build_cv.py ];
+      };
+      nativeBuildInputs = [ (pkgs.python3.withPackages (ps: cvPackages ps ++ [ ps.pypdf ])) ];
+      PYTHONDONTWRITEBYTECODE = 1;
+      FONTCONFIG_FILE = cvFonts;
+    } ''
+    export XDG_CACHE_HOME="$TMPDIR" # for fontconfig's cache
+    cd "$src"
+    python3 -m unittest -v test_build_cv
+    touch "$out"
+  '';
 
   # Drafts are served so a work in progress is previewable; the build skips them.
   serve = pkgs.writeShellApplication {

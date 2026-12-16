@@ -1,0 +1,73 @@
+/* The CV's PDF, typeset by build-cv.py. A plain document look rather than the
+   site's theme: it is read printed or in a PDF viewer, by people who have not
+   seen the site. Fonts come from the fontconfig set up in site.nix. */
+
+@page {
+  size: A4;
+  margin: 18mm 20mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt "Inter", sans-serif;
+    color: #6a737d;
+  }
+}
+
+html {
+  font: 9.5pt/1.45 "Inter", sans-serif;
+  color: #24292e;
+}
+
+h2,
+h3 {
+  margin: 1.2em 0 0.5em;
+  font-weight: 600;
+  line-height: 1.25;
+  break-after: avoid;
+}
+
+h2 {
+  font-size: 15pt;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #eaecef;
+}
+
+h3 {
+  font-size: 11.5pt;
+}
+
+/* The first heading is the name, so no gap above it at the top of page 1. */
+body > :first-child {
+  margin-top: 0;
+}
+
+p,
+ul {
+  margin: 0 0 0.7em;
+}
+
+ul {
+  padding-left: 1.6em;
+}
+
+li {
+  margin-bottom: 0.2em;
+}
+
+a {
+  color: #0366d6;
+  text-decoration: none;
+}
+
+/* The page's GitHub/LinkedIn/download icons need Font Awesome and point at
+   things the PDF either links elsewhere or already is. */
+a.fa {
+  display: none;
+}
+
+/* The skill tags. */
+code {
+  font: 0.85em "0xProto", monospace;
+  padding: 0.1em 0.35em;
+  background: #f0f1f3;
+  border-radius: 3px;
+}

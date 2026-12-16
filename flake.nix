@@ -20,7 +20,8 @@
       apps = forAllSystems (site: {
         default = { type = "app"; program = "${site.serve}/bin/serve-site"; };
       });
-      # So `nix flake check` builds the site, running the tools' type check and tests.
-      checks = forAllSystems (site: { default = site.build; });
+      # So `nix flake check` builds the site, running the tools' type check and
+      # tests, and runs build-cv.py's tests.
+      checks = forAllSystems (site: { default = site.build; cv = site.cvTests; });
     };
 }

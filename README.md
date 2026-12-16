@@ -12,6 +12,8 @@ templates/        site-level template overrides (homepage, footer)
 static/           static assets (e.g. downloadable files)
 build-recipes.py  compiles recipes/ into the recipe posts in content/blog/
 recipe-grid.nix   the recipe-grid compiler, built from its PyPI sdists
+build-cv.py       typesets content/cv.md into static/files/cv.pdf
+cv.css            the CV PDF's print stylesheet
 tools/            the JS tools (Svelte + TypeScript), one script per tool
 tools.nix         type-checks, tests and bundles tools/ into static/tools/
 flake.nix         pins nixpkgs (zola etc.) and the Apollo theme
@@ -140,7 +142,7 @@ Everything comes from the flake, so nothing needs to be installed first.
 `nix build` only sees files git tracks, so `git add` a new post or recipe
 before building it; `nix run` serves the working tree as it is.
 
-The repo holds only content and config. Four things the site needs are
+The repo holds only content and config. Five things the site needs are
 generated rather than committed, and are gitignored:
 
 - `themes/apollo` — linked from the pinned theme in the Nix store.
@@ -148,6 +150,8 @@ generated rather than committed, and are gitignored:
   `static/custom.css` declares the `@font-face` rules that point at them.
 - `content/blog/<recipe>.md` — compiled from `recipes/` by `build-recipes.py`.
 - `static/tools/*.js` — bundled from `tools/` by `tools.nix`.
+- `static/files/cv.pdf` — typeset from `content/cv.md` by `build-cv.py`, with
+  `cv.css` as its stylesheet.
 
 `prepare-site` in `site.nix` puts them in place, for both `nix build` and
 `nix run`, so a preview is built exactly the way the deployed site is.
