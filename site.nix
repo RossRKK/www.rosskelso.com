@@ -16,7 +16,7 @@ let
 
   # The faces cv.css names. The build sandbox has no system fonts for
   # WeasyPrint to fall back on.
-  cvFonts = pkgs.makeFontsConf { fontDirectories = [ pkgs.inter pkgs._0xproto ]; };
+  cvFontConfig = pkgs.makeFontsConf { fontDirectories = [ pkgs.inter pkgs._0xproto ]; };
 
   # File names must match the @font-face urls in static/custom.css.
   fonts = pkgs.runCommand "0xproto-woff2" { nativeBuildInputs = [ pkgs.woff2 ]; } ''
@@ -45,7 +45,7 @@ let
       ln -s ${fonts} static/fonts
       cp -r --no-preserve=mode ${tools} static/tools
       python3 build-recipes.py
-      FONTCONFIG_FILE=${cvFonts} ${cvPython}/bin/python3 build-cv.py
+      FONTCONFIG_FILE=${cvFontConfig} ${cvPython}/bin/python3 build-cv.py
     '';
   };
 in
@@ -88,7 +88,7 @@ in
       };
       nativeBuildInputs = [ (pkgs.python3.withPackages (ps: cvPackages ps ++ [ ps.pypdf ])) ];
       PYTHONDONTWRITEBYTECODE = 1;
-      FONTCONFIG_FILE = cvFonts;
+      FONTCONFIG_FILE = cvFontConfig;
     } ''
     export XDG_CACHE_HOME="$TMPDIR" # for fontconfig's cache
     cd "$src"

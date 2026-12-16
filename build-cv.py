@@ -30,12 +30,12 @@ CONFIG = ROOT / "config.toml"
 
 
 def main() -> None:
-    site = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
+    site_config = tomllib.loads(CONFIG.read_text(encoding="utf-8"))
     try:
         pdf = render_cv(
             SOURCE.read_text(encoding="utf-8"),
-            author=site["title"],
-            base_url=site["base_url"],
+            author=site_config["title"],
+            base_url=site_config["base_url"],
             stylesheet=STYLESHEET,
         )
     except ValueError as error:
