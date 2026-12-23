@@ -180,6 +180,8 @@ atomically; a timer runs it every five minutes.
 ./deploy.sh --status  # what's live right now
 ```
 
+`deploy.sh` reaches styx over the tailnet, so Tailscale has to be up.
+
 Everything the build needs is pinned in this repo's `flake.lock`, so a typo
 fix, a zola bump and a theme bump are all just a push — no `nixos-rebuild`.
 

@@ -9,7 +9,8 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-TARGET="${STYX:-root@styx.rosskelso.com}"
+# The tailnet name: styx does not accept SSH from the public internet.
+TARGET="${STYX:-root@styx}"
 SSH=(ssh -o StrictHostKeyChecking=accept-new "$TARGET")
 
 if [ "${1:-}" = "--status" ]; then
