@@ -1,5 +1,5 @@
 +++
-title = "Railplan"
+title = "railplan"
 date = "2026-12-23"
 
 [taxonomies]
