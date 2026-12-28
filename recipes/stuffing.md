@@ -19,11 +19,13 @@ tags = ["recipes"]
 
 **Method**
 
-1. Remove the crusts from the bread and blitz it into crumbs.
+1. Remove the crusts from the bread[^bread] and blitz it into crumbs.
 2. De-stem the parsley and chop it finely.
 3. Finely chop the onions.
-4. Mix the breadcrumbs, parsley and onion together across 3 bowls, then work in
-   the butter until everything is evenly coated.
-5. Press into a loaf tin. This quantity completely fills a large loaf tin.
+4. Mix the breadcrumbs, parsley and onion together, then work in the butter
+   until everything is evenly coated.
+5. Press into a loaf tin.
 6. Bake in the oven at 180°C for an hour and a half with foil on top, until the
    top goes crispy.
+
+[^bread]: A loaf of Mother's Pride is 800g.
