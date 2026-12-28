@@ -12,7 +12,7 @@
 
   outputs = { self, nixpkgs, apollo }:
     let
-      forAllSystems = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" ]
+      forAllSystems = f: nixpkgs.lib.genAttrs [ "x86_64-linux" "aarch64-linux" "aarch64-darwin" ]
         (system: f (import ./site.nix { pkgs = nixpkgs.legacyPackages.${system}; inherit apollo; }));
     in
     {
