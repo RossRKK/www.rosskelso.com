@@ -1,21 +1,18 @@
 +++
-title = "Kelso World Famous Stuffing"
-date = "2026-09-06"
+title = "Kelso World Famous* Stuffing"
+date = "2026-12-28"
 
 [taxonomies]
 tags = ["recipes"]
 +++
 
-This recipe was reverse engineered from me vibing it out and is therefore
-extremely approximate. Please read the footnotes.
-
 ```recipe
-"bake 180°C"(
+"bake 180°C for 1½ hours, covered with foil"(
     "mix"(
-        2 "loaves of Mother's Pride white bread, crusts removed and blitzed (980g breadcrumbs)",
-        90g "fresh parsley, de-stemmed and finely chopped",
-        3 "large onions, finely chopped (about 200g each)",
-        250g "unsalted butter, at room temperature",
+        "blitz"("remove crusts"(2 "loaves of Mother's Pride white bread")),
+        "finely chop"("de-stem"(130g "fresh parsley")),
+        "blitz"(9 "large onions"),
+        125g "unsalted butter, at room temperature",
     ),
 )
 ```
@@ -25,15 +22,8 @@ extremely approximate. Please read the footnotes.
 1. Remove the crusts from the bread and blitz it into crumbs.
 2. De-stem the parsley and chop it finely.
 3. Finely chop the onions.
-4. Mix the breadcrumbs, parsley and onion together, then work in the butter
-   until everything is evenly coated.
+4. Mix the breadcrumbs, parsley and onion together across 3 bowls, then work in
+   the butter until everything is evenly coated.
 5. Press into a loaf tin. This quantity completely fills a large loaf tin.
-6. Bake in the oven at 180°C until the top goes crispy.
-
-[^parsley]:
-    Buy more than you think. A packet is about 30g so you need three or four
-    packets.
-
-[^onion]: This isn't close to enough onion. Next time double or triple it.
-
-[^butter]: 250g is probably a touch too much. Around 200g is likely better.
+6. Bake in the oven at 180°C for an hour and a half with foil on top, until the
+   top goes crispy.
