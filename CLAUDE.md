@@ -23,5 +23,9 @@ step: `"chop finely"(1 "large onion")`, not `1 "large onion, chopped finely"`.
 Hidden in the name, the step is only implied. Add it to the **Method** list
 too, as a short factual line.
 
+Ingredients share a step only when they are worked on together. Cumin and
+coriander seeds go in the mortar at once, so they share a `crush`; an onion and
+garlic are chopped separately, so each has its own `chop finely`.
+
 How an ingredient is bought is not prep, so "canned chopped tomatoes" stays as
 it is.

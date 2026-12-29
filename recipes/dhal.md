@@ -35,17 +35,15 @@ lentils := "whisk"(
     ),
     "fry"(
         2 tbsp "vegetable oil",
-        "chop finely"(
-            1 "small onion",
-            "4–5 cloves garlic",
-        ),
+        "chop finely"(1 "small onion"),
+        "chop finely"("4–5 cloves garlic"),
     ),
 )
 ```
 
 **Method**
 
-1. Puncture the green chilli. Chop the onion and garlic finely.
+1. Puncture the green chilli. Chop the onion finely. Chop the garlic finely.
 2. Wash the lentils well in at least 3 changes of cold water. Pick out any
    wizened lentils or little stones.
 3. Add 500ml of plain cold water to the washed lentils in a large saucepan.
