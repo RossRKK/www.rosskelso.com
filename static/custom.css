@@ -39,6 +39,13 @@ html {
   font-feature-settings: "calt" 0, "liga" 0, "dlig" 0;
 }
 
+/* iOS Safari enlarges text in blocks wider than the screen, cell by cell, so
+   a scrolling recipe table came out in two sizes. Pinch zoom still works. */
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
 /* The nvim colourscheme: tokyonight-day for light, tokyonight-night for dark
    (the comments name the nvim highlight group each colour is taken from). */
 :root.light {
