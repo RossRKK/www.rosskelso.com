@@ -15,3 +15,13 @@ Ross's own writing. Don't draft it or rewrite it.
 - Short factual lines that only describe a file (e.g. "You can download the
   board as an A3 PDF") are acceptable, but keep them minimal and say you added
   them so he can rewrite them.
+
+## Prep is a step, not part of an ingredient's name
+
+In a recipe grid, anything the cook has to do to an ingredient is its own
+step: `"chop finely"(1 "large onion")`, not `1 "large onion, chopped finely"`.
+Hidden in the name, the step is only implied. Add it to the **Method** list
+too, as a short factual line.
+
+How an ingredient is bought is not prep, so "canned chopped tomatoes" stays as
+it is.

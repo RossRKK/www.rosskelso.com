@@ -63,8 +63,8 @@ A few things worth knowing when writing one:
 - Give no `#` heading: the title comes from the front matter, via the theme.
 - A step name containing a comma, a bracket or an apostrophe has to be quoted,
   and so does an ingredient whose name has a comma in it —
-  `1 "large onion, chopped finely"`. Unquoted, the comma reads as an argument
-  separator and the preparation lands on its own row.
+  `125g "plain flour, plus extra for rolling"`. Unquoted, the comma reads as an argument
+  separator and the rest of the name lands on its own row.
 - Leave the quantity outside the quotes (`100g "plain flour"`) so recipe-grid
   recognises the unit and offers the conversions on hover. A quantity it
   cannot parse — a range like `4–5 cloves` — goes inside the quotes and is
