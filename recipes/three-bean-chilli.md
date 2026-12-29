@@ -13,10 +13,10 @@ tags = ["recipes"]
             "fry 30 s"(
                 "soften 5 min"(
                     2 tbsp "olive oil",
-                    1 "large onion, chopped finely",
-                    2 "red peppers, seeded and diced",
+                    "chop finely"(1 "large onion"),
+                    "dice"("seed"(2 "red peppers")),
                 ),
-                2 "garlic cloves, chopped very finely",
+                "chop very finely"(2 "garlic cloves"),
                 "crush"(
                     1/2 tsp "cumin seeds",
                     1 tsp "coriander seeds",
@@ -37,7 +37,8 @@ tags = ["recipes"]
 
 **Method**
 
-1. Crush the cumin and coriander seeds.
+1. Chop the onion finely. Seed and dice the peppers. Chop the garlic very finely.
+   Crush the cumin and coriander seeds.
 2. Heat the oil in a large saucepan. Cook the onion and peppers for 5 minutes,
    or until soft.
 3. Stir in the garlic, cumin and coriander seeds, and oregano. Cook for a few
